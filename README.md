@@ -1,5 +1,7 @@
 # XENA — Geant4 X-ray CT data-gathering environment
 
+![3d view](out_container_800m_prod/preview.png)
+
 Full pipeline: **CAD/phantom → Geant4 Monte-Carlo scan → dataset of views + ground truth**.
 Source and detector circle the object (circular cone-beam CT), every view is recorded
 per **energy bin** with event-type tags for algorithm validation.
@@ -14,6 +16,9 @@ Requirements: Geant4 ≥ 11 (tested 11.5, MT), CMake, C++17; Python 3 with
 `pip install xraydb` improves ground-truth accuracy — falls back to embedded
 tables otherwise).
 
+
+
+![3d view](out_container_800m_prod/analyzed/roi_rvalue/T_visualization.png)
 ## What you get (per scan)
 
 | File | Content |
@@ -26,6 +31,8 @@ tables otherwise).
 | `out/view_XXX.dat`, `out/flat.dat` | raw binary per-view files (see format below) |
 | `out/analyzed/recon3d/` | stage-4 3D output: per-bin mu volumes, basis volumes `B1_vol/B2_vol`, voxel material map `mat_vol`, density estimate `rho_vol`, `recon3d_report.txt`, `.nii.gz` exports for 3D Slicer |
 
+
+![3d view](out_container_800m_prod/analyzed/roi_rvalue/roi_rvalue.png)
 ## Layout
 
 ```
@@ -66,7 +73,7 @@ rho, mu = gt["rho_grid"], gt["mu_over_rho"]            # 200^3 grid, (nmat,nE)
 ```
 
 ## 3D reconstruction (stage 4, `Analyzer/volume_recon.jl`)
-
+![3d view](out_container_800m_prod/visualizations/3D_view.png)
 Full-volume reconstruction + material map from the raw view files:
 
 ```bash
@@ -77,6 +84,7 @@ cd .. && py/.venv/bin/python tools/view_recon3d.py out_container_800m_prod
 py/.venv/bin/python tools/export_nifti.py out_container_800m_prod
 ```
 
+![3d view](out_container_800m_prod/analyzed/recon3d/recon3d_preview.png)
 - `--solver tosem` (default): transmission-Poisson MLEM/OS-style solver on raw
   counts (model `c ~ Poisson(I0*exp(-Ax))`), the statistically correct
   estimator for photon-starved data where empty rays still carry information.
@@ -157,6 +165,9 @@ dataset order `(view, u, v, bin)`.
 
 ## Scale & energy: matching the scan to the object
 
+![3d view](out_container_800m_prod/visualizations/spectral_analysis.png)
+
+
 The app **measures the object** from the CAD at load time and warns in the log if
 the geometry can't image it:
 
@@ -178,6 +189,9 @@ Example verified end-to-end with a 20-ft container CAD
 (`cad/my_cad.gdml`, 6.06×2.44×2.59 m, nested volumes + materials):
 `./run_scan.sh configs/container_quick.json` (fast check), then
 `configs/container_scan.json` for production (24 views, 2M primaries each).
+
+
+![3d view](out_container_800m_prod/visualizations/detector_views.png)
 
 **Long standoff (0.8 km + 0.8 km, `configs/container_800m.json`)**: source at
 800 m, detector 800 m past the object (SDD 1.6 km, near-parallel beam,
@@ -236,6 +250,8 @@ axis along Z), `tube` (`rmin_mm`, `radius_mm`, `halfz_mm`).
 Materials: any NIST `G4_*` name (e.g. `G4_WATER`, `G4_PLEXIGLASS`, `G4_Ti`)
 or custom `NaI`; add composition + density under `materials` for the ground truth.
 
+
+![3d view](out_container_800m_prod/analyzed/detection/detection_maps.png)
 ## Validation status
 
 - Monochromatic 100 keV, 2 cm water: `T_mc/T_analytic = 1.001` (μ, geometry,
