@@ -1,4 +1,4 @@
-# XENA — Geant4 X-ray CT data-gathering environment
+# OXENA — Open source Geant4 X-ray CT data-gathering environment
 
 ![3d view](out_container_800m_prod/preview.png)
 
