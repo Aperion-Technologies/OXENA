@@ -1,0 +1,17 @@
+{
+  "lambda_global": 85.61257236732166,
+  "n_effective": 164672,
+  "significant": true,
+  "r_value_global": -0.04646153094587602,
+  "r_value_snr": 7.9399439647006185,
+  "classification_global": "dense_metal",
+  "counts_total": 2149112,
+  "expected_total": 2101888.869749892,
+  "top_anomaly_lambda": 7.279778222530583,
+  "top_anomaly_uv": [
+    19,
+    4
+  ],
+  "r_value_roi": -0.017890064157716434,
+  "classification_roi": "dense_metal"
+}

@@ -1,0 +1,117 @@
+{
+  "world_material": "G4_AIR",
+  "tag_scope": "any",
+  "dump_hits": true,
+  "source": {
+    "type": "spectrum",
+    "focal_radius_mm": 0.4,
+    "spectrum_file": "spectrum.csv"
+  },
+  "scan": {
+    "angles_deg": [
+      0.0,
+      22.5,
+      45.0,
+      67.5,
+      90.0,
+      112.5,
+      135.0,
+      157.5,
+      180.0,
+      202.5,
+      225.0,
+      247.5,
+      270.0,
+      292.5,
+      315.0,
+      337.5
+    ],
+    "sod_mm": 300.0,
+    "sdd_mm": 450.0,
+    "n_primaries_per_view": 500000,
+    "motion_subviews": 1,
+    "motion_step_deg": 22.5
+  },
+  "phantom": {
+    "enabled": true,
+    "gdml_file": "",
+    "primitives": [
+      {
+        "type": "cylinder",
+        "center": [
+          0,
+          0,
+          0
+        ],
+        "material": "water",
+        "radius_mm": 40.0,
+        "height_mm": 60.0
+      },
+      {
+        "type": "sphere",
+        "center": [
+          12,
+          0,
+          0
+        ],
+        "material": "aluminium",
+        "radius_mm": 8.0
+      },
+      {
+        "type": "sphere",
+        "center": [
+          -15,
+          10,
+          0
+        ],
+        "material": "iron",
+        "radius_mm": 6.0
+      }
+    ]
+  },
+  "materials": {
+    "aluminium": {
+      "elements": {
+        "Al": 1.0
+      },
+      "density_g_cm3": 2.699,
+      "nist": "G4_Al"
+    },
+    "iron": {
+      "elements": {
+        "Fe": 1.0
+      },
+      "density_g_cm3": 7.874,
+      "nist": "G4_Fe"
+    },
+    "water": {
+      "elements": {
+        "H": 0.1119,
+        "O": 0.8881
+      },
+      "density_g_cm3": 1.0,
+      "nist": "G4_WATER"
+    }
+  },
+  "detector": {
+    "n_u": 64,
+    "n_v": 64,
+    "pixel_pitch_mm": 2.0,
+    "thickness_mm": 3.0,
+    "threshold_keV": 5.0,
+    "resolution": {
+      "fwhm_frac_at_ref": 0.07,
+      "ref_keV": 662.0,
+      "floor_frac": 0.0
+    }
+  },
+  "bin_edges_keV": [
+    6.0,
+    20.0,
+    40.0,
+    60.0,
+    80.0,
+    100.0,
+    120.0
+  ]
+}

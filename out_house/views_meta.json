@@ -1,0 +1,550 @@
+{
+  "description": "XENA Geant4 CT scan dataset",
+  "conventions": {
+    "simulation": "object rotated by theta about +z; source fixed at (-SOD,0,0); detector center fixed at (SDD-SOD,0,0), front face towards source; u axis = +y, v axis = +z",
+    "gantry_equivalent": "source/detector rotated by -theta about +z, object identity (use for flat-panel reconstruction)",
+    "rays": "pixel (u,v) center, u along detector u_axis: pos = center + (u - (nu-1)/2)*pitch*u_axis + (v - (nv-1)/2)*pitch*v_axis",
+    "counts": "y[v,u,bin] = binned detector events (NaI-like response w/ energy blur); category arrays are ground-truth decompositions; ideal_* are incident photon counts without detector response"
+  },
+  "sdd_mm": 1600000.0,
+  "sod_mm": 800000.0,
+  "detector": {
+    "nu": 128,
+    "nv": 128,
+    "pitch_mm": 100.0,
+    "thickness_mm": 20.0,
+    "material": "NaI",
+    "front_face_x_mm": 799990.0
+  },
+  "bin_edges_keV": [
+    500,
+    1500,
+    3000,
+    5000,
+    9000
+  ],
+  "categories": [
+    "primary",
+    "scatter",
+    "brems",
+    "fluor",
+    "other"
+  ],
+  "exposure_s": 1.0,
+  "source_spot_mm": 2.0,
+  "source_emission": {
+    "mode": "aimed",
+    "cone_half_deg": 0
+  },
+  "spectrum": {
+    "type": "file",
+    "path": "configs/spectrum_meV.txt"
+  },
+  "views": [
+    {
+      "view": 0,
+      "theta_deg": 0.0,
+      "n_events": 3000000,
+      "source_pos_mm": [
+        -800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_center_mm": [
+        800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_u_axis": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "detector_v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "detector_normal": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "object_rotation_matrix": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_pos_object_frame_mm": [
+        -800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_center_object_frame_mm": [
+        800000.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "view": 1,
+      "theta_deg": 60.0,
+      "n_events": 3000000,
+      "source_pos_mm": [
+        -400000.0000000001,
+        692820.3230275508,
+        0.0
+      ],
+      "detector_center_mm": [
+        400000.0000000001,
+        -692820.3230275508,
+        0.0
+      ],
+      "detector_u_axis": [
+        0.8660254037844386,
+        0.5000000000000001,
+        0.0
+      ],
+      "detector_v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "detector_normal": [
+        0.5000000000000001,
+        -0.8660254037844386,
+        0.0
+      ],
+      "object_rotation_matrix": [
+        [
+          0.5000000000000001,
+          -0.8660254037844386,
+          0.0
+        ],
+        [
+          0.8660254037844386,
+          0.5000000000000001,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_pos_object_frame_mm": [
+        -800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_center_object_frame_mm": [
+        800000.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "view": 2,
+      "theta_deg": 120.0,
+      "n_events": 3000000,
+      "source_pos_mm": [
+        399999.9999999999,
+        692820.3230275509,
+        0.0
+      ],
+      "detector_center_mm": [
+        -399999.9999999999,
+        -692820.3230275509,
+        0.0
+      ],
+      "detector_u_axis": [
+        0.8660254037844387,
+        -0.49999999999999983,
+        0.0
+      ],
+      "detector_v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "detector_normal": [
+        -0.49999999999999983,
+        -0.8660254037844387,
+        0.0
+      ],
+      "object_rotation_matrix": [
+        [
+          -0.49999999999999983,
+          -0.8660254037844387,
+          0.0
+        ],
+        [
+          0.8660254037844387,
+          -0.49999999999999983,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_pos_object_frame_mm": [
+        -800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_center_object_frame_mm": [
+        800000.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "view": 3,
+      "theta_deg": 180.0,
+      "n_events": 3000000,
+      "source_pos_mm": [
+        800000.0,
+        9.797174393178825e-11,
+        0.0
+      ],
+      "detector_center_mm": [
+        -800000.0,
+        -9.797174393178825e-11,
+        0.0
+      ],
+      "detector_u_axis": [
+        1.2246467991473532e-16,
+        -1.0,
+        0.0
+      ],
+      "detector_v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "detector_normal": [
+        -1.0,
+        -1.2246467991473532e-16,
+        0.0
+      ],
+      "object_rotation_matrix": [
+        [
+          -1.0,
+          -1.2246467991473532e-16,
+          0.0
+        ],
+        [
+          1.2246467991473532e-16,
+          -1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_pos_object_frame_mm": [
+        -800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_center_object_frame_mm": [
+        800000.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "view": 4,
+      "theta_deg": 240.0,
+      "n_events": 3000000,
+      "source_pos_mm": [
+        400000.00000000035,
+        -692820.3230275507,
+        0.0
+      ],
+      "detector_center_mm": [
+        -400000.00000000035,
+        692820.3230275507,
+        0.0
+      ],
+      "detector_u_axis": [
+        -0.8660254037844384,
+        -0.5000000000000004,
+        0.0
+      ],
+      "detector_v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "detector_normal": [
+        -0.5000000000000004,
+        0.8660254037844384,
+        0.0
+      ],
+      "object_rotation_matrix": [
+        [
+          -0.5000000000000004,
+          0.8660254037844384,
+          0.0
+        ],
+        [
+          -0.8660254037844384,
+          -0.5000000000000004,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_pos_object_frame_mm": [
+        -800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_center_object_frame_mm": [
+        800000.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "view": 5,
+      "theta_deg": 300.0,
+      "n_events": 3000000,
+      "source_pos_mm": [
+        -400000.0000000001,
+        -692820.3230275508,
+        0.0
+      ],
+      "detector_center_mm": [
+        400000.0000000001,
+        692820.3230275508,
+        0.0
+      ],
+      "detector_u_axis": [
+        -0.8660254037844386,
+        0.5000000000000001,
+        0.0
+      ],
+      "detector_v_axis": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "detector_normal": [
+        0.5000000000000001,
+        0.8660254037844386,
+        0.0
+      ],
+      "object_rotation_matrix": [
+        [
+          0.5000000000000001,
+          0.8660254037844386,
+          0.0
+        ],
+        [
+          -0.8660254037844386,
+          0.5000000000000001,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "source_pos_object_frame_mm": [
+        -800000.0,
+        0.0,
+        0.0
+      ],
+      "detector_center_object_frame_mm": [
+        800000.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "phantom": [
+    {
+      "type": "box",
+      "name": "house_shell",
+      "material": "MudBrick",
+      "half_mm": [
+        4000,
+        3000,
+        1500
+      ],
+      "pos_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "interior_air",
+      "material": "Air",
+      "half_mm": [
+        3830,
+        2830,
+        1350
+      ],
+      "pos_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "div_wall_1",
+      "material": "MudBrick",
+      "half_mm": [
+        85,
+        2830,
+        1350
+      ],
+      "pos_mm": [
+        -1277,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "div_wall_2",
+      "material": "MudBrick",
+      "half_mm": [
+        85,
+        2830,
+        1350
+      ],
+      "pos_mm": [
+        1277,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "table1",
+      "material": "Wood",
+      "half_mm": [
+        600,
+        400,
+        375
+      ],
+      "pos_mm": [
+        -1915,
+        0,
+        -1125
+      ]
+    },
+    {
+      "type": "box",
+      "name": "elec1",
+      "material": "ElectronicsMix",
+      "half_mm": [
+        200,
+        150,
+        75
+      ],
+      "pos_mm": [
+        -1915,
+        0,
+        -675
+      ]
+    },
+    {
+      "type": "box",
+      "name": "table2",
+      "material": "Wood",
+      "half_mm": [
+        600,
+        400,
+        375
+      ],
+      "pos_mm": [
+        1915,
+        0,
+        -1125
+      ]
+    },
+    {
+      "type": "box",
+      "name": "elec2",
+      "material": "ElectronicsMix",
+      "half_mm": [
+        200,
+        150,
+        75
+      ],
+      "pos_mm": [
+        1915,
+        0,
+        -675
+      ]
+    }
+  ],
+  "gdml": "cad/house.gdml",
+  "materials": {
+    "MudBrick": {
+      "formula": "Si",
+      "density_g_cm3": 1.8
+    },
+    "Wood": {
+      "formula": "C",
+      "density_g_cm3": 0.65
+    },
+    "ElectronicsMix": {
+      "formula": "Si",
+      "density_g_cm3": 2.2
+    },
+    "Air": {
+      "formula": "O",
+      "density_g_cm3": 0.001225
+    }
+  },
+  "detector_io": {
+    "psf_sigma_px": 0.5,
+    "motion_blur_px": 0.0,
+    "bias": 10.0,
+    "read_sigma": 2.0,
+    "dark_rate_per_s": 1.0,
+    "exposure_scale": 1.0,
+    "poisson": false
+  },
+  "seed": 42,
+  "files": {
+    "views": [
+      "view_000.dat",
+      "view_001.dat",
+      "view_002.dat",
+      "view_003.dat",
+      "view_004.dat",
+      "view_005.dat"
+    ],
+    "flat": "flat.dat",
+    "dataset": "dataset.npz"
+  }
+}

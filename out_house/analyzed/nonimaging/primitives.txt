@@ -1,0 +1,1 @@
+RANSAC primitives (world mm, object frame, central slice z=425.0)

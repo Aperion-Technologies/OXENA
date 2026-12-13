@@ -1,0 +1,55 @@
+{
+  "format": "XENSHRD1: int32 mode,nSlots,nU,nV,nBins,nTags; int64 nHits; int32 viewIds[nSlots]; int64 nEvents[nSlots]; int32 counts[nSlots*nV*nU*nBins*nTags] (C-order [slot,v,u,bin,tag]); HitRecord hits[nHits] = {float e_true; float e_smeared; uint16 u,v,view; uint8 tag; uint8 flags}",
+  "mode": 0,
+  "n_slots": 4,
+  "n_u": 64,
+  "n_v": 64,
+  "n_bins": 6,
+  "n_tags": 5,
+  "tag_names": [
+    "primary",
+    "scatter",
+    "brems",
+    "fluo",
+    "other"
+  ],
+  "views": [
+    {
+      "view": 4,
+      "angle_deg": 90,
+      "n_events": 500000
+    },
+    {
+      "view": 5,
+      "angle_deg": 112.5,
+      "n_events": 500000
+    },
+    {
+      "view": 6,
+      "angle_deg": 135,
+      "n_events": 500000
+    },
+    {
+      "view": 7,
+      "angle_deg": 157.5,
+      "n_events": 500000
+    }
+  ],
+  "bin_edges_keV": [
+    6,
+    20,
+    40,
+    60,
+    80,
+    100,
+    120
+  ],
+  "sod_mm": 300,
+  "sdd_mm": 450,
+  "stats": {
+    "above_range": 1699,
+    "below_range": 14,
+    "below_threshold": 10
+  },
+  "config_json": "{\n  \"world_material\": \"G4_AIR\",\n  \"tag_scope\": \"any\",\n  \"dump_hits\": true,\n  \"source\": {\n    \"type\": \"spectrum\",\n    \"focal_radius_mm\": 0.4,\n    \"spectrum_file\": \"spectrum.csv\"\n  },\n  \"scan\": {\n    \"angles_deg\": [\n      0.0,\n      22.5,\n      45.0,\n      67.5,\n      90.0,\n      112.5,\n      135.0,\n      157.5,\n      180.0,\n      202.5,\n      225.0,\n      247.5,\n      270.0,\n      292.5,\n      315.0,\n      337.5\n    ],\n    \"sod_mm\": 300.0,\n    \"sdd_mm\": 450.0,\n    \"n_primaries_per_view\": 500000,\n    \"motion_subviews\": 1,\n    \"motion_step_deg\": 22.5\n  },\n  \"phantom\": {\n    \"enabled\": true,\n    \"gdml_file\": \"\",\n    \"primitives\": [\n      {\n        \"type\": \"cylinder\",\n        \"center\": [\n          0,\n          0,\n          0\n        ],\n        \"material\": \"water\",\n        \"radius_mm\": 40.0,\n        \"height_mm\": 60.0\n      },\n      {\n        \"type\": \"sphere\",\n        \"center\": [\n          12,\n          0,\n          0\n        ],\n        \"material\": \"aluminium\",\n        \"radius_mm\": 8.0\n      },\n      {\n        \"type\": \"sphere\",\n        \"center\": [\n          -15,\n          10,\n          0\n        ],\n        \"material\": \"iron\",\n        \"radius_mm\": 6.0\n      }\n    ]\n  },\n  \"materials\": {\n    \"aluminium\": {\n      \"elements\": {\n        \"Al\": 1.0\n      },\n      \"density_g_cm3\": 2.699,\n      \"nist\": \"G4_Al\"\n    },\n    \"iron\": {\n      \"elements\": {\n        \"Fe\": 1.0\n      },\n      \"density_g_cm3\": 7.874,\n      \"nist\": \"G4_Fe\"\n    },\n    \"water\": {\n      \"elements\": {\n        \"H\": 0.1119,\n        \"O\": 0.8881\n      },\n      \"density_g_cm3\": 1.0,\n      \"nist\": \"G4_WATER\"\n    }\n  },\n  \"detector\": {\n    \"n_u\": 64,\n    \"n_v\": 64,\n    \"pixel_pitch_mm\": 2.0,\n    \"thickness_mm\": 3.0,\n    \"threshold_keV\": 5.0,\n    \"resolution\": {\n      \"fwhm_frac_at_ref\": 0.07,\n      \"ref_keV\": 662.0,\n      \"floor_frac\": 0.0\n    }\n  },\n  \"bin_edges_keV\": [\n    6.0,\n    20.0,\n    40.0,\n    60.0,\n    80.0,\n    100.0,\n    120.0\n  ]\n}"
+}

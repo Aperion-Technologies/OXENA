@@ -1,0 +1,11 @@
+XENA stage-2 report (spectral basis decomposition)
+dat_dir: ../out_house
+spectrum: /route/to/the/xena/configs/spectrum_meV.txt
+mode: CPU (threaded)
+Eref_keV: 662.0  bin_edges_keV: [500.0, 1500.0, 3000.0, 5000.0, 9000.0]
+A: [0.3741388339519476 0.8378687838577189; 0.038290193846297615 0.5596796293785323; 0.00624083413688253 0.3965388263225117; 0.0017389363751261074 0.2985563442350701]  condA: 5.345087170784347
+views: 6  rays: 98304  excluded (starved): 45104
+t_compute_s: 5.27
+residual_rms_raw: 4.175086  residual_rms_weighted: 0.5092013984455703
+nonconverged: 49451
+nnls_clamped: 49409

@@ -1,0 +1,27 @@
+XENA stage-4: 3D volume reconstruction report
+dat_dir: ../out_house  solver: tosem  source: raw  basis: bins
+projectors: CPU (8 threads)
+grid: 128 x 128 x 128 @ 71.88 mm  ds=50.0 mm  V=6 views
+rows: 1:128  z_mm: [-3125.0, 3225.0]  step 50.0 mm
+iters: 40  lambda: 0.0003  chunk: 24 rows
+t_recon_s: 27.49
+x_axis_mm: [-4564.1, 4564.1]  y_axis_mm: [-4564.1, 4564.1]
+B2 volume range: [0.0, 0.0101]
+gt validation: object voxels = 564480 / 2097152
+  [object] B1: corr=NaN rmse=0.00103  B2: corr=0.29 rmse=0.00576
+  [object+centralFOV] B1: corr=NaN rmse=0.00104  B2: corr=0.327 rmse=0.00499
+  [object-outsideFOV] B1: corr=NaN rmse=0.00102  B2: corr=0.225 rmse=0.00689
+  classification accuracy (object): 71.3%
+  per-material IoU (gt vs recon):
+    Air            gt=435912  pred=479630  inter=399106  IoU=0.773
+    ElectronicsMix gt=120  pred=0  inter=0  IoU=0.0
+    MudBrick       gt=122328  pred=0  inter=0  IoU=0.0
+    Wood           gt=6120  pred=60111  inter=3613  IoU=0.058
+  confusion (rows=gt, cols=pred):
+               vacuum         AirElectronicsMix    MudBrick        Wood
+  vacuum            0           0           0           0           0
+  Air           17775      399106           0           0       19031
+  ElectronicsMix           0          31           0           0          89
+  MudBrick        6678       78272           0           0       37378
+  Wood            286        2221           0           0        3613
+  density RMSE (correct voxels): 0.125 g/cm^3  n=402719  bias=0.103

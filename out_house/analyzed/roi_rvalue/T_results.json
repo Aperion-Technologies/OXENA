@@ -1,0 +1,45 @@
+{
+  "view_0": {
+    "theta_deg": 0.0,
+    "T_mean": 0.5908217665571966,
+    "T_min": 0.0,
+    "T_max": 2.13953488372093
+  },
+  "view_1": {
+    "theta_deg": 60.0,
+    "T_mean": 0.5509791742671099,
+    "T_min": 0.0,
+    "T_max": 2.0677966101694913
+  },
+  "view_2": {
+    "theta_deg": 120.0,
+    "T_mean": 0.5502132912903094,
+    "T_min": 0.0,
+    "T_max": 2.0
+  },
+  "view_3": {
+    "theta_deg": 180.0,
+    "T_mean": 0.588572115980029,
+    "T_min": 0.0,
+    "T_max": 2.037037037037037
+  },
+  "view_4": {
+    "theta_deg": 240.0,
+    "T_mean": 0.5507908586897733,
+    "T_min": 0.0,
+    "T_max": 2.4651162790697674
+  },
+  "view_5": {
+    "theta_deg": 300.0,
+    "T_mean": 0.5491900880004434,
+    "T_min": 0.0,
+    "T_max": 2.2142857142857144
+  },
+  "table_detection": {
+    "T_through_tables": 0.0427,
+    "T_empty_room": 0.0753,
+    "delta_T": 0.0326,
+    "detected": true,
+    "method": "T transmission difference (view 0, beam along x)"
+  }
+}

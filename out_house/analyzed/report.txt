@@ -1,0 +1,16 @@
+XENA stage-1 report
+dat_dir: ../out_house
+mode: CPU (fallback)
+views: 6  nu x nv: 128 x 128  bins: 4  cats: 5
+theta_deg: [0.0, 60.0, 120.0, 180.0, 240.0, 300.0]
+sdd_mm: 1.6e6  sod_mm: 800000.0
+bin_edges_kev: [500.0, 1500.0, 3000.0, 5000.0, 9000.0]
+total_counts: 2149112
+scatter_fraction_truth: 0.012863452439891452
+starved_pixels: 45104 / 98304
+t_load_s: 0.08
+t_compute_s: 1.52
+flat n_events: 6000000
+r_value: -0.04646153094587602
+r_value_snr: 7.9399439647006185
+classification: organic
