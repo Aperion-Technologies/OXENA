@@ -1,0 +1,10 @@
+XENA stage-3 reconstruction report
+dat_dir: ../out_container_800m_prod  solver: mlem
+mode: CPU (threaded)
+grid: 256 x 256 @ 25.78 mm  ds=8.0 mm
+views: 72  slices(v-rows): [3, 4, 6, 334, 337, 339]  z_mm: [-1332.0, -1324.0, -1308.0, 1316.0, 1340.0, 1356.0]
+valid rays: 123951 / 138240
+iters: 40  lambda: 0.0003
+t_recon_s: 29.26
+mu range: [0.0, 0.07912]
+basis: p_eff (mu in 1/mm at Eref)

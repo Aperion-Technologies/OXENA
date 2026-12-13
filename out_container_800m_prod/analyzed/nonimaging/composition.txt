@@ -1,0 +1,4 @@
+XENA stage-4: composition histogram (B=8 view bootstraps)
+Fe    volume = 4435.096 ± 15.817 L   mass = 3.4904206066e7 ± 124479.629 kg   <w> = 0.987
+C     volume = 0.0 ± 5.985 L   mass = 0.0 ± 3890.016 kg   <w> = 0.0
+O     volume = 0.0 ± 2.193 L   mass = 0.0 ± 2.687 kg   <w> = 0.0

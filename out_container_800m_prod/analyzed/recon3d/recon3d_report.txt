@@ -1,0 +1,29 @@
+XENA stage-4: 3D volume reconstruction report
+dat_dir: ../out_container_800m_prod  solver: tosem  source: raw  basis: bins
+projectors: CPU (8 threads)
+grid: 128 x 128 x 340 @ 49.91 mm  ds=8.0 mm  V=72 views
+rows: 1:340  z_mm: [-1348.0, 1364.0]  step 8.0 mm
+iters: 30  lambda: 0.0003  chunk: 24 rows
+t_recon_s: 474.22
+x_axis_mm: [-3169.0, 3169.0]  y_axis_mm: [-3169.0, 3169.0]
+B2 volume range: [0.0, 0.0219]
+gt validation: object voxels = 1903200 / 5570560
+  [object] B1: corr=NaN rmse=0.00235  B2: corr=0.274 rmse=0.0181
+  [object+centralFOV] B1: corr=NaN rmse=0.00132  B2: corr=0.435 rmse=0.0141
+  [object-outsideFOV] B1: corr=NaN rmse=0.00272  B2: corr=0.227 rmse=0.0198
+  classification accuracy (object): 68.8%
+  per-material IoU (gt vs recon):
+    Air            gt=1648800  pred=1353329  inter=1257994  IoU=0.721
+    CopperMetal    gt=240  pred=0  inter=0  IoU=0.0
+    ElectronicsMix gt=1776  pred=1258  inter=0  IoU=0.0
+    Steel          gt=180960  pred=0  inter=0  IoU=0.0
+    Wood           gt=71424  pred=456665  inter=51664  IoU=0.108
+  confusion (rows=gt, cols=pred):
+               vacuum         Air CopperMetalElectronicsMix       Steel        Wood
+  vacuum            0           0           0           0           0           0
+  Air           87062     1257994           0         685           0      303059
+  CopperMetal           4          48           0           0           0         188
+  ElectronicsMix           5         169           0           0           0        1602
+  Steel          4394       75841           0         573           0      100152
+  Wood            483       19277           0           0           0       51664
+  density RMSE (correct voxels): 0.149 g/cm^3  n=1309658  bias=0.121

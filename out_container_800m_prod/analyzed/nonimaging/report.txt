@@ -1,0 +1,8 @@
+XENA stage-4: non-imaging analysis report
+dat_dir: ../out_container_800m_prod
+materials: ["Fe", "C", "O"]  Eref: 662.0 keV
+grid: 256 x 256 x 4 @ 25.78 mm
+hypothesis: d'=239.007 AUC=1.0 p=0.0
+mu_eff range: [0.00012, 0.04]
+rho_eff range: [0.0, 1.7778]
+Zeff range: [0.0, 26.0]

@@ -1,0 +1,14 @@
+XENA detection report (projection domain)
+  bins: Dict("high" => 3, "low" => 1)
+  classification_global: light_metal
+  classification_roi: dense_metal
+  counts_total: 7022700
+  expected_total: 6.329838170153345e6
+  lambda_global: 1090.1337348085578
+  n_effective: 185573
+  r_value_global: -0.2368298109580187
+  r_value_roi: -0.023337611479842924
+  r_value_snr: 64.04415868791877
+  significant: true
+  top_anomaly_lambda: 161.31777522342367
+  top_anomaly_uv: [10, 4]

@@ -1,0 +1,64 @@
+{
+  "n_slices": 16,
+  "grid_N": 256,
+  "voxel_mm": 25.78,
+  "rmse_mu": 0.07274434023031584,
+  "ms_ssim": 0.07650659834998881,
+  "iou_segmentation": NaN,
+  "confusion_matrix": [
+    [
+      17872,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1116,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      46548,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "material_names": [
+    "Air",
+    "CopperMetal",
+    "ElectronicsMix",
+    "Steel",
+    "Wood"
+  ],
+  "material_accuracy": {
+    "Air": 1.0,
+    "CopperMetal": NaN,
+    "ElectronicsMix": NaN,
+    "Steel": 0.0,
+    "Wood": 0.0
+  },
+  "density_bias_mae": 1.9058004953842935,
+  "density_bias_rel": 1178.5564736306367,
+  "detection_dprime": NaN,
+  "detection_auc": NaN,
+  "detection_p": NaN
+}

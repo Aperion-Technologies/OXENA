@@ -1,0 +1,5 @@
+RANSAC primitives (world mm, object frame, central slice z=-780.0)
+line 1: through (451.0, -1843.0), dir 180.0 deg, |c|=1843.4 mm, inliers=254
+line 2: through (-606.0, -1508.0), dir 0.0 deg, |c|=1508.2 mm, inliers=254
+circle 1: center (-993.0, 17779.0), R=19691.8 mm, inliers=209
+circle 2: center (-1134.0, -21410.0), R=19963.2 mm, inliers=203

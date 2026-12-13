@@ -1,0 +1,6 @@
+vacuum
+Air
+CopperMetal
+ElectronicsMix
+Steel
+Wood

@@ -1,0 +1,7 @@
+#number label R G B A
+0 vacuum 0 0 0 1
+1 Air 43 43 43 1
+2 CopperMetal 224 43 43 1
+3 ElectronicsMix 43 98 224 1
+4 Steel 224 139 43 1
+5 Wood 139 107 43 1
