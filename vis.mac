@@ -1,0 +1,8 @@
+/vis/open OGLS
+/vis/drawVolume
+/vis/viewer/zoom 0.005
+/vis/viewer/set/viewpointThetaPhi 70 20
+/vis/viewer/set/lineSegmentsPerCircle 100
+/vis/scene/add/trajectories smooth
+/vis/scene/add/hits
+/vis/viewer/update

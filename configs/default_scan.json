@@ -1,0 +1,61 @@
+{
+  "out_dir": "out",
+  "sdd_mm": 400.0,
+  "sod_mm": 300.0,
+  "threads": null,
+  "seed": 42,
+  "exposure_s": 0.1,
+  "source_spot_mm": 0.4,
+  "n_primaries_per_view": 100000,
+  "n_primaries_flat": 400000,
+  "photon_counting": true,
+  "flat_field": true,
+
+  "detector": {
+    "nu": 96, "nv": 96,
+    "pitch_mm": 0.5,
+    "thickness_mm": 3.0,
+    "material": "NaI",
+    "resolution_percent": 7.0,
+    "resolution_eref_keV": 662.0,
+    "energy_blur": true
+  },
+
+  "bins_keV": [15, 40, 70, 110, 160],
+
+  "spectrum": { "type": "kVp", "kVp": 120.0, "lines": true, "filter_al_mm": 2.5 },
+
+  "views": { "n": 36, "start_deg": 0.0, "stop_deg": 360.0 },
+
+  "phantom": [
+    { "type": "box", "name": "pmma",  "material": "G4_PLEXIGLASS", "half_mm": [10, 40, 40], "pos_mm": [-30, 0, 0] },
+    { "type": "box", "name": "water", "material": "G4_WATER",      "half_mm": [10, 40, 40], "pos_mm": [-10, 0, 0] },
+    { "type": "box", "name": "alum",  "material": "G4_Al",         "half_mm": [10, 40, 40], "pos_mm": [ 10, 0, 0] },
+    { "type": "box", "name": "iron",  "material": "G4_Fe",         "half_mm": [2.5, 40, 40], "pos_mm": [ 22.5, 0, 0] }
+  ],
+
+  "materials": {
+    "G4_WATER":       { "formula": "H2O",    "density_g_cm3": 1.0 },
+    "G4_PLEXIGLASS":  { "formula": "C5H8O2", "density_g_cm3": 1.19 },
+    "G4_PMMA":        { "formula": "C5H8O2", "density_g_cm3": 1.19 },
+    "G4_Al":          { "formula": "Al",     "density_g_cm3": 2.699 },
+    "G4_Fe":          { "formula": "Fe",     "density_g_cm3": 7.874 },
+    "G4_Ti":          { "formula": "Ti",     "density_g_cm3": 4.54 }
+  },
+
+  "ground_truth": {
+    "voxel_mm": 0.5,
+    "grid_mm": 100.0,
+    "samples_per_ray": 800
+  },
+
+  "detector_io": {
+    "psf_sigma_px": 0.6,
+    "motion_blur_px": 0.0,
+    "bias": 10.0,
+    "read_sigma": 2.0,
+    "dark_rate_per_s": 1.0,
+    "exposure_scale": 1.0,
+    "poisson": true
+  }
+}

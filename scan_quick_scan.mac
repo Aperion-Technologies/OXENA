@@ -1,0 +1,29 @@
+/control/verbose 1
+/run/verbose 1
+/run/numberOfThreads 4
+/xena/seed 42
+/xena/output/dir /route/to/the/xena/out_quick
+/xena/geometry/SDD 400 mm
+/xena/geometry/SOD 300 mm
+/xena/detector/pixels 48 48
+/xena/detector/pitch 0.8 mm
+/xena/detector/thickness 3 mm
+/xena/detector/material NaI
+/xena/detector/resolution 7
+/xena/detector/resolutionRef 662 keV
+/xena/detector/energyBlur true
+/xena/bins/edges 15,40,70,110,160
+/xena/spectrum/kVp 120 true 2.5
+/xena/source/spot 0.4 mm
+/xena/exposure 0.1 s
+/xena/nPrimaries 5000
+/xena/nPrimariesFlat 50000
+/xena/scan/photonCounting true
+/xena/scan/flatField true
+/xena/phantom/addBox pmma,G4_PLEXIGLASS,10,40,40,-30,0,0,0
+/xena/phantom/addBox water,G4_WATER,10,40,40,-10,0,0,0
+/xena/phantom/addBox alum,G4_Al,10,40,40,10,0,0,0
+/xena/phantom/addBox iron,G4_Fe,2.5,40,40,22.5,0,0,0
+/xena/views/angles 0.0000,30.0000,60.0000,90.0000,120.0000,150.0000,180.0000,210.0000,240.0000,270.0000,300.0000,330.0000
+/xena/print
+/xena/scan/run

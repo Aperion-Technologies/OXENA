@@ -1,0 +1,13 @@
+.venv/
+py/.venv/
+__pycache__/
+.DS_Store
+.cache/
+out_container_800m_prod/T_bin.npy
+out_container_800m_prod/measured.npz
+out_container_800m_prod/analyzed/residual.npy
+out_container_800m_prod/analyzed/gt_rho.npy
+out_container_800m_prod/analyzed/p.npy
+out_container_800m_prod/analyzed/p_ideal.npy
+out_container_800m_prod/analyzed/gt_L_material.npy
+out_container_800m_prod/analyzed/s_truth.npy

@@ -1,0 +1,58 @@
+#version 450
+layout(local_size_x = 128) in;
+
+layout(push_constant) uniform PC {
+    uvec4 a;
+    uvec4 b;
+    vec4  c;
+} pc;
+
+layout(std430, binding = 0) restrict readonly  buffer BufX { float x[]; };
+layout(std430, binding = 1) restrict readonly  buffer BufAng{ float angles[]; };
+layout(std430, binding = 2) restrict readonly  buffer BufVm { uint  vmask[]; };
+layout(std430, binding = 3) restrict writeonly buffer BufY { float y[]; };
+
+void main() {
+    uint id = gl_GlobalInvocationID.x;
+    if (id >= pc.b.x) return;
+    const uint N = pc.a.x, U = pc.a.y, V = pc.a.z, S = pc.a.w;
+    const float delta = pc.c.x, ds = pc.c.y;
+    uint is = id % S;
+    uint ray = id / S;
+    uint iu = ray % U;
+    uint iv = ray / U;
+    if (vmask[iv] == 0u) { y[id] = 0.0; return; }
+
+    float phi = angles[iv];
+    float dx = cos(phi), dy = sin(phi);
+    float nx = -dy, ny = dx;
+    float s = (float(iu) - 0.5 * float(U - 1)) * ds;
+    float halfN = 0.5 * float(N - 1);
+
+    float L = delta * (0.5 * float(N) * (abs(dx) + abs(dy)) + 1.0);
+    int ns = int(ceil(2.0 * L / delta)) + 1;
+    float acc = 0.0;
+    for (int k = 0; k < ns; ++k) {
+        float t = -L + float(k) * delta;
+        float px = t * dx + s * nx;
+        float py = t * dy + s * ny;
+        float fx = px / delta + halfN;
+        float fy = py / delta + halfN;
+        int ax = int(floor(fx));
+        int ay = int(floor(fy));
+        if (ax < -1 || ax > int(N) || ay < -1 || ay > int(N)) continue;
+        float wx = fx - float(ax);
+        float wy = fy - float(ay);
+        for (int o1 = 0; o1 <= 1; ++o1) {
+            int X = ax + o1;
+            if (X < 0 || X >= int(N)) continue;
+            for (int o2 = 0; o2 <= 1; ++o2) {
+                int Y = ay + o2;
+                if (Y < 0 || Y >= int(N)) continue;
+                float w = (o1 == 0 ? 1.0 - wx : wx) * (o2 == 0 ? 1.0 - wy : wy);
+                acc += delta * w * x[is + S * (uint(X) + N * uint(Y))];
+            }
+        }
+    }
+    y[id] = acc;
+}

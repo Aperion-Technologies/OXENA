@@ -1,0 +1,18 @@
+# MeV brems-like spectrum for container-scale scanning (E_keV, relative weight)
+# Cargo scanners run linacs in the 1-9 MeV range; this is a crude declining shape.
+800    0.150
+1200   0.140
+1600   0.130
+2000   0.120
+2400   0.100
+2800   0.090
+3200   0.080
+3600   0.060
+4000   0.050
+4500   0.040
+5000   0.025
+5500   0.015
+6000   0.010
+7000   0.005
+8000   0.003
+9000   0.002

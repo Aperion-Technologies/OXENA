@@ -1,0 +1,53 @@
+{
+  "out_dir": "my_out_cad",
+  "gdml": "cad/my_cad.gdml",
+
+  "sdd_mm": 400.0,
+  "sod_mm": 300.0,
+  "threads": 4,
+  "seed": 42,
+  "exposure_s": 0.1,
+  "source_spot_mm": 0.4,
+  "n_primaries_per_view": 20000,
+  "n_primaries_flat": 100000,
+  "photon_counting": true,
+  "flat_field": true,
+
+  "detector": {
+    "nu": 96, "nv": 96,
+    "pitch_mm": 0.5,
+    "thickness_mm": 3.0,
+    "material": "NaI",
+    "resolution_percent": 7.0,
+    "resolution_eref_keV": 662.0,
+    "energy_blur": true
+  },
+
+  "bins_keV": [15, 40, 70, 110, 160],
+
+  "spectrum": { "type": "kVp", "kVp": 120.0, "lines": true, "filter_al_mm": 2.5 },
+
+  "views": { "n": 24, "start_deg": 0.0, "stop_deg": 360.0 },
+
+  "phantom": [
+    { "type": "tube", "name": "al_pipe", "material": "G4_Al", "rmin_mm": 12, "radius_mm": 22, "halfz_mm": 40, "pos_mm": [0, 0, 0] },
+    { "type": "box", "name": "fe_insert", "material": "G4_Fe", "half_mm": [6, 6, 6], "pos_mm": [0, 0, 0] }
+  ],
+
+  "materials": {
+    "G4_Fe": { "formula": "Fe", "density_g_cm3": 7.874 },
+    "G4_Al": { "formula": "Al", "density_g_cm3": 2.699 }
+  },
+
+  "ground_truth": { "voxel_mm": 0.5, "grid_mm": 120.0, "samples_per_ray": 800 },
+
+  "detector_io": {
+    "psf_sigma_px": 0.6,
+    "motion_blur_px": 0.0,
+    "bias": 10.0,
+    "read_sigma": 2.0,
+    "dark_rate_per_s": 1.0,
+    "exposure_scale": 1.0,
+    "poisson": true
+  }
+}

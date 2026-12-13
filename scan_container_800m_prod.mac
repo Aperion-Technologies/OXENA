@@ -1,0 +1,28 @@
+/control/verbose 1
+/run/verbose 1
+/xena/seed 42
+/xena/output/dir /route/to/the/xena/out_container_800m_prod
+/xena/geometry/SDD 1600000 mm
+/xena/geometry/SOD 800000 mm
+/xena/world/material vacuum
+/xena/detector/pixels 320 340
+/xena/detector/pitch 16 mm
+/xena/detector/thickness 20 mm
+/xena/detector/material NaI
+/xena/detector/resolution 7
+/xena/detector/resolutionRef 662 keV
+/xena/detector/energyBlur true
+/xena/bins/edges 500,1500,3000,5000,9000
+/xena/spectrum/file configs/spectrum_meV.txt
+/xena/source/spot 2 mm
+/xena/source/mode cone
+/xena/source/coneHalfDeg 0
+/xena/exposure 1 s
+/xena/nPrimaries 12000000
+/xena/nPrimariesFlat 24000000
+/xena/scan/photonCounting true
+/xena/scan/flatField true
+/xena/phantom/gdml cad/my_cad.gdml
+/xena/views/angles 0.0000,5.0000,10.0000,15.0000,20.0000,25.0000,30.0000,35.0000,40.0000,45.0000,50.0000,55.0000,60.0000,65.0000,70.0000,75.0000,80.0000,85.0000,90.0000,95.0000,100.0000,105.0000,110.0000,115.0000,120.0000,125.0000,130.0000,135.0000,140.0000,145.0000,150.0000,155.0000,160.0000,165.0000,170.0000,175.0000,180.0000,185.0000,190.0000,195.0000,200.0000,205.0000,210.0000,215.0000,220.0000,225.0000,230.0000,235.0000,240.0000,245.0000,250.0000,255.0000,260.0000,265.0000,270.0000,275.0000,280.0000,285.0000,290.0000,295.0000,300.0000,305.0000,310.0000,315.0000,320.0000,325.0000,330.0000,335.0000,340.0000,345.0000,350.0000,355.0000
+/xena/print
+/xena/scan/run

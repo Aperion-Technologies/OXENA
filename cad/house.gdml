@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gdml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="http://cern.ch">
+
+  <define>
+    <variable name="house_L" value="800"/>
+    <variable name="house_W" value="600"/>
+    <variable name="house_H" value="300"/>
+    <variable name="wall_T"  value="17"/>
+
+    <variable name="in_L" value="house_L - 2*wall_T"/>
+    <variable name="in_W" value="house_W - 2*wall_T"/>
+    <variable name="in_H" value="house_H - 2*wall_T"/>
+
+    <variable name="floor_T" value="15"/>
+    <variable name="floor_z" value="-house_H/2.0 + floor_T/2.0"/>
+    <variable name="floor_top" value="floor_z + floor_T/2.0"/>
+
+    <variable name="div_L" value="in_W"/>
+    <variable name="div_T" value="wall_T"/>
+    <variable name="div_H" value="in_H"/>
+    <variable name="div1_x" value="-in_L/6.0"/>
+    <variable name="div2_x" value=" in_L/6.0"/>
+
+    <variable name="roof_T" value="15"/>
+    <variable name="roof_z" value="house_H/2.0 - roof_T/2.0"/>
+
+    <variable name="table_L" value="120"/>
+    <variable name="table_W" value="80"/>
+    <variable name="table_H" value="75"/>
+    <variable name="table1_x" value="-in_L/4.0"/>
+    <variable name="table2_x" value=" in_L/4.0"/>
+    <variable name="table_z"  value="floor_top + table_H/2.0"/>
+    <variable name="table_top" value="floor_top + table_H"/>
+
+    <variable name="elec_L" value="40"/>
+    <variable name="elec_W" value="30"/>
+    <variable name="elec_H" value="15"/>
+    <variable name="elec_z"  value="table_top + elec_H/2.0"/>
+  </define>
+
+  <materials>
+    <element name="Si" Z="14"><atom value="28.085"/></element>
+    <element name="Al" Z="13"><atom value="26.982"/></element>
+    <element name="O"  Z="8" ><atom value="15.999"/></element>
+    <element name="H"  Z="1" ><atom value="1.008"/></element>
+    <element name="C"  Z="6" ><atom value="12.011"/></element>
+    <element name="Fe" Z="26"><atom value="55.845"/></element>
+    <element name="N"  Z="7" ><atom value="14.007"/></element>
+
+    <material name="MudBrick" state="solid">
+      <D value="1.8" unit="g/cm3"/>
+      <fraction n="0.55" ref="Si"/>
+      <fraction n="0.15" ref="Al"/>
+      <fraction n="0.02" ref="H"/>
+      <fraction n="0.28" ref="O"/>
+    </material>
+
+    <material name="Wood" state="solid">
+      <D value="0.65" unit="g/cm3"/>
+      <fraction n="0.444" ref="C"/>
+      <fraction n="0.062" ref="H"/>
+      <fraction n="0.494" ref="O"/>
+    </material>
+
+    <material name="ElectronicsMix" state="solid">
+      <D value="2.20" unit="g/cm3"/>
+      <fraction n="0.45" ref="Si"/>
+      <fraction n="0.25" ref="Fe"/>
+      <fraction n="0.20" ref="C"/>
+      <fraction n="0.10" ref="O"/>
+    </material>
+
+    <material name="Air" state="gas">
+      <D value="0.001225" unit="g/cm3"/>
+      <fraction n="0.78" ref="N"/>
+      <fraction n="0.22" ref="O"/>
+    </material>
+
+    <material name="Vacuum" formula="V">
+      <D value="1.0e-25" unit="g/cm3"/>
+      <fraction n="1.0" ref="H"/>
+    </material>
+  </materials>
+
+  <solids>
+    <box name="WorldBox" lunit="cm" x="3000" y="3000" z="3000"/>
+
+    <box name="HouseOuter" lunit="cm" x="house_L" y="house_W" z="house_H"/>
+
+    <box name="HouseInterior" lunit="cm" x="in_L" y="in_W" z="in_H"/>
+
+    <box name="FloorSlab" lunit="cm" x="house_L" y="house_W" z="floor_T"/>
+
+    <box name="RoofSlab" lunit="cm" x="house_L" y="house_W" z="roof_T"/>
+
+    <box name="DivWall" lunit="cm" x="div_T" y="div_L" z="div_H"/>
+
+    <box name="TableBox" lunit="cm" x="table_L" y="table_W" z="table_H"/>
+
+    <box name="ElecBox" lunit="cm" x="elec_L" y="elec_W" z="elec_H"/>
+  </solids>
+
+  <structure>
+    <volume name="TableVol">
+      <materialref ref="Wood"/>
+      <solidref ref="TableBox"/>
+    </volume>
+
+    <volume name="Elec1Vol">
+      <materialref ref="ElectronicsMix"/>
+      <solidref ref="ElecBox"/>
+      <auxiliary auxtype="OperatingState" auxvalue="ON"/>
+      <auxiliary auxtype="HeatPower_W"    auxvalue="150.0"/>
+    </volume>
+    <volume name="Elec2Vol">
+      <materialref ref="ElectronicsMix"/>
+      <solidref ref="ElecBox"/>
+      <auxiliary auxtype="OperatingState" auxvalue="ON"/>
+      <auxiliary auxtype="HeatPower_W"    auxvalue="150.0"/>
+    </volume>
+
+    <volume name="FloorVol">
+      <materialref ref="MudBrick"/>
+      <solidref ref="FloorSlab"/>
+    </volume>
+
+    <volume name="RoofVol">
+      <materialref ref="MudBrick"/>
+      <solidref ref="RoofSlab"/>
+    </volume>
+
+    <volume name="DivWallVol">
+      <materialref ref="MudBrick"/>
+      <solidref ref="DivWall"/>
+    </volume>
+
+    <volume name="InteriorAirVol">
+      <materialref ref="Air"/>
+      <solidref ref="HouseInterior"/>
+
+      <physvol name="Table1Phys">
+        <volumeref ref="TableVol"/>
+        <position name="Table1Pos" unit="cm" x="table1_x" y="0" z="table_z"/>
+      </physvol>
+      <physvol name="Elec1Phys">
+        <volumeref ref="Elec1Vol"/>
+        <position name="Elec1Pos" unit="cm" x="table1_x" y="0" z="elec_z"/>
+      </physvol>
+
+      <physvol name="Table2Phys">
+        <volumeref ref="TableVol"/>
+        <position name="Table2Pos" unit="cm" x="table2_x" y="0" z="table_z"/>
+      </physvol>
+      <physvol name="Elec2Phys">
+        <volumeref ref="Elec2Vol"/>
+        <position name="Elec2Pos" unit="cm" x="table2_x" y="0" z="elec_z"/>
+      </physvol>
+
+    </volume>
+
+    <volume name="HouseShellVol">
+      <materialref ref="MudBrick"/>
+      <solidref ref="HouseOuter"/>
+
+      <physvol name="InteriorPhys">
+        <volumeref ref="InteriorAirVol"/>
+        <position name="InteriorPos" unit="cm" x="0" y="0" z="0"/>
+      </physvol>
+
+      <physvol name="FloorPhys">
+        <volumeref ref="FloorVol"/>
+        <position name="FloorPos" unit="cm" x="0" y="0" z="floor_z"/>
+      </physvol>
+
+      <physvol name="RoofPhys">
+        <volumeref ref="RoofVol"/>
+        <position name="RoofPos" unit="cm" x="0" y="0" z="roof_z"/>
+      </physvol>
+
+      <physvol name="DivWall1Phys">
+        <volumeref ref="DivWallVol"/>
+        <position name="DivWall1Pos" unit="cm" x="div1_x" y="0" z="floor_top + div_H/2.0"/>
+      </physvol>
+
+      <physvol name="DivWall2Phys">
+        <volumeref ref="DivWallVol"/>
+        <position name="DivWall2Pos" unit="cm" x="div2_x" y="0" z="floor_top + div_H/2.0"/>
+      </physvol>
+    </volume>
+
+    <volume name="WorldVol">
+      <materialref ref="Air"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="HousePhys">
+        <volumeref ref="HouseShellVol"/>
+        <position name="HousePos" unit="cm" x="0" y="0" z="0"/>
+      </physvol>
+    </volume>
+  </structure>
+
+  <setup name="Default" version="1.0">
+    <world ref="WorldVol"/>
+  </setup>
+</gdml>

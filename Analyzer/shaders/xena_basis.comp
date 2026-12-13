@@ -1,0 +1,121 @@
+#version 450
+layout(local_size_x = 128) in;
+
+layout(push_constant) uniform PC {
+    uvec4 a;
+    uvec4 b;
+    vec4  c;
+} pc;
+
+layout(std430, binding = 0) restrict readonly  buffer BufP    { float p[]; };
+layout(std430, binding = 1) restrict readonly  buffer BufW    { float w[]; };
+layout(std430, binding = 2) restrict readonly  buffer BufStarv{ uint  starv[]; };
+layout(std430, binding = 3) restrict readonly  buffer BufC    { float Cm[]; };
+layout(std430, binding = 4) restrict readonly  buffer BufF    { float F[]; };
+layout(std430, binding = 5) restrict readonly  buffer BufLtab { float Ltab[]; };
+layout(std430, binding = 6) restrict readonly  buffer BufG    { float G[]; };
+layout(std430, binding = 7) restrict writeonly buffer BufB    { float B[]; };
+layout(std430, binding = 8) restrict writeonly buffer BufR    { float R[]; };
+
+const uint MAXNB = 16;
+
+void main() {
+    uint ray = gl_GlobalInvocationID.x;
+    if (ray >= pc.a.w) return;
+    const uint nb = pc.a.x, nE = pc.a.y, ncand = pc.a.z;
+    const float NAN = uintBitsToFloat(0x7fc00000u);
+
+    if (starv[ray] != 0u) {
+        B[2 * ray] = NAN; B[2 * ray + 1] = NAN;
+        for (uint k = 0u; k < nb; ++k) R[ray * nb + k] = NAN;
+        return;
+    }
+
+    float pk[MAXNB]; float wk[MAXNB];
+    for (uint k = 0u; k < nb; ++k) { pk[k] = p[ray * nb + k]; wk[k] = w[ray * nb + k]; }
+
+    float m11 = 0.0, m12 = 0.0, m22 = 0.0, r1 = 0.0, r2 = 0.0;
+    for (uint k = 0u; k < nb; ++k) {
+        float ww = wk[k] * wk[k];
+        if (ww == 0.0) continue;
+        float a1 = 0.0, a2 = 0.0;
+        for (uint m = 0u; m < nE; ++m) {
+            float ckm = Cm[k * nE + m];
+            a1 += ckm * F[2 * m];
+            a2 += ckm * F[2 * m + 1];
+        }
+        m11 += ww * a1 * a1; m12 += ww * a1 * a2; m22 += ww * a2 * a2;
+        r1  += ww * a1 * pk[k]; r2 += ww * a2 * pk[k];
+    }
+    float b1l = 0.0, b2l = 0.0;
+    float det = m11 * m22 - m12 * m12;
+    if (det > 1e-14 * max(m11 * m22, 1e-300)) {
+        b1l = (m22 * r1 - m12 * r2) / det;
+        b2l = (m11 * r2 - m12 * r1) / det;
+    }
+    if (b1l < 0.0 && b2l < 0.0) { b1l = 0.0; b2l = 0.0; }
+    else if (b1l < 0.0)         { b1l = 0.0; b2l = max(r2 / max(m22, 1e-300), 0.0); }
+    else if (b2l < 0.0)         { b2l = 0.0; b1l = max(r1 / max(m11, 1e-300), 0.0); }
+
+    float b1 = b1l, b2 = b2l;
+    float best = 0.0;
+    for (uint k = 0u; k < nb; ++k) {
+        float t = 0.0;
+        for (uint m = 0u; m < nE; ++m)
+            t += Cm[k * nE + m] * exp(-b1l * F[2 * m] - b2l * F[2 * m + 1]);
+        float d = wk[k] * (pk[k] + log(max(t, 1e-300)));
+        best += d * d;
+    }
+    for (uint cd = 0u; cd < ncand; ++cd) {
+        float cost = 0.0;
+        for (uint k = 0u; k < nb; ++k) {
+            float d = wk[k] * (pk[k] + Ltab[cd * nb + k]);
+            cost += d * d;
+        }
+        if (cost < best) {
+            best = cost;
+            b1 = G[2 * cd];
+            b2 = G[2 * cd + 1];
+        }
+    }
+
+    if (pc.b.y > 0u) {
+        for (uint it = 0u; it < pc.b.x; ++it) {
+            float gm11 = 0.0, gm12 = 0.0, gm22 = 0.0, g1 = 0.0, g2 = 0.0;
+            for (uint k = 0u; k < nb; ++k) {
+                float T = 0.0, S1 = 0.0, S2 = 0.0;
+                for (uint m = 0u; m < nE; ++m) {
+                    float ckm = Cm[k * nE + m];
+                    float e = exp(-b1 * F[2 * m] - b2 * F[2 * m + 1]);
+                    T += ckm * e;
+                    S1 += ckm * F[2 * m] * e;
+                    S2 += ckm * F[2 * m + 1] * e;
+                }
+                T = max(T, 1e-300);
+                float yk = -log(T);
+                float j1 = S1 / T * wk[k], j2 = S2 / T * wk[k];
+                float rk = (pk[k] - yk) * wk[k];
+                gm11 += j1 * j1; gm12 += j1 * j2; gm22 += j2 * j2;
+                g1 += j1 * rk;   g2 += j2 * rk;
+            }
+            float lam = 1e-10 * (gm11 + gm22);
+            float d11 = gm11 + lam, d22 = gm22 + lam;
+            float dl = d11 * d22 - gm12 * gm12;
+            if (dl <= 0.0) break;
+            float d1 = (d22 * g1 - gm12 * g2) / dl;
+            float d2 = (d11 * g2 - gm12 * g1) / dl;
+            b1 = max(b1 + d1, 0.0);
+            b2 = max(b2 + d2, 0.0);
+            if (length(vec2(d1, d2)) < pc.c.x) break;
+        }
+    }
+
+    for (uint k = 0u; k < nb; ++k) {
+        float T = 0.0;
+        for (uint m = 0u; m < nE; ++m)
+            T += Cm[k * nE + m] * exp(-b1 * F[2 * m] - b2 * F[2 * m + 1]);
+        R[ray * nb + k] = pk[k] + log(max(T, 1e-300));
+    }
+    B[2 * ray] = b1;
+    B[2 * ray + 1] = b2;
+}

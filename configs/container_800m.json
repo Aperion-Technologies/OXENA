@@ -1,0 +1,202 @@
+{
+  "out_dir": "out_container_800m",
+  "gdml": "cad/my_cad.gdml",
+  "sdd_mm": 1600000.0,
+  "sod_mm": 800000.0,
+  "threads": null,
+  "seed": 42,
+  "exposure_s": 1.0,
+  "source_spot_mm": 2.0,
+  "n_primaries_per_view": 300000,
+  "n_primaries_flat": 600000,
+  "photon_counting": true,
+  "flat_field": true,
+  "detector": {
+    "nu": 320,
+    "nv": 340,
+    "pitch_mm": 16.0,
+    "thickness_mm": 20.0,
+    "material": "NaI",
+    "resolution_percent": 7.0,
+    "resolution_eref_keV": 662.0,
+    "energy_blur": true
+  },
+  "bins_keV": [
+    500,
+    1500,
+    3000,
+    5000,
+    9000
+  ],
+  "spectrum": {
+    "type": "file",
+    "path": "configs/spectrum_meV.txt"
+  },
+  "views": {
+    "n": 4,
+    "start_deg": 0.0,
+    "stop_deg": 360.0
+  },
+  "phantom": [
+    {
+      "type": "box",
+      "name": "steel_shell",
+      "material": "Steel",
+      "half_mm": [
+        3029,
+        1219,
+        1295.5
+      ],
+      "pos_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "interior_air",
+      "material": "Air",
+      "half_mm": [
+        2979,
+        1169,
+        1245.5
+      ],
+      "pos_mm": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "box",
+      "name": "table1",
+      "material": "Wood",
+      "half_mm": [
+        600,
+        400,
+        375
+      ],
+      "pos_mm": [
+        -1400,
+        0,
+        -870.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "elec1",
+      "material": "ElectronicsMix",
+      "half_mm": [
+        200,
+        150,
+        75
+      ],
+      "pos_mm": [
+        -1400,
+        0,
+        -420.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "table2",
+      "material": "Wood",
+      "half_mm": [
+        600,
+        400,
+        375
+      ],
+      "pos_mm": [
+        1400,
+        0,
+        -870.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "cage_cu",
+      "material": "CopperMetal",
+      "half_mm": [
+        300,
+        250,
+        150
+      ],
+      "pos_mm": [
+        1400,
+        0,
+        -345.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "cage_air",
+      "material": "Air",
+      "half_mm": [
+        295,
+        245,
+        145
+      ],
+      "pos_mm": [
+        1400,
+        0,
+        -345.5
+      ]
+    },
+    {
+      "type": "box",
+      "name": "elec2",
+      "material": "ElectronicsMix",
+      "half_mm": [
+        200,
+        150,
+        75
+      ],
+      "pos_mm": [
+        1400,
+        0,
+        -415.5
+      ]
+    }
+  ],
+  "materials": {
+    "Steel": {
+      "formula": "Fe",
+      "density_g_cm3": 7.85
+    },
+    "CopperMetal": {
+      "formula": "Cu",
+      "density_g_cm3": 8.96
+    },
+    "Wood": {
+      "formula": "C",
+      "density_g_cm3": 0.65
+    },
+    "ElectronicsMix": {
+      "formula": "Si",
+      "density_g_cm3": 2.2
+    },
+    "Air": {
+      "formula": "O",
+      "density_g_cm3": 0.001225
+    }
+  },
+  "ground_truth": {
+    "voxel_mm": 10.0,
+    "samples_per_ray": 1400
+  },
+  "detector_io": {
+    "psf_sigma_px": 0.0,
+    "motion_blur_px": 0.0,
+    "bias": 10.0,
+    "read_sigma": 2.0,
+    "dark_rate_per_s": 1.0,
+    "exposure_scale": 1.0,
+    "poisson": false
+  },
+  "world_material": "vacuum",
+  "source": {
+    "mode": "cone",
+    "cone_half_deg": 0
+  }
+}

@@ -1,0 +1,25 @@
+/control/verbose 1
+/run/verbose 1
+/xena/seed 42
+/xena/output/dir /route/to/the/xena/out_container_quick
+/xena/geometry/SDD 8800 mm
+/xena/geometry/SOD 5000 mm
+/xena/detector/pixels 270 290
+/xena/detector/pitch 16 mm
+/xena/detector/thickness 20 mm
+/xena/detector/material NaI
+/xena/detector/resolution 7
+/xena/detector/resolutionRef 662 keV
+/xena/detector/energyBlur true
+/xena/bins/edges 500,1500,3000,5000,9000
+/xena/spectrum/file configs/spectrum_meV.txt
+/xena/source/spot 2 mm
+/xena/exposure 1 s
+/xena/nPrimaries 300000
+/xena/nPrimariesFlat 600000
+/xena/scan/photonCounting true
+/xena/scan/flatField true
+/xena/phantom/gdml cad/my_cad.gdml
+/xena/views/angles 0.0000,90.0000,180.0000,270.0000
+/xena/print
+/xena/scan/run

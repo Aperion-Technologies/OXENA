@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gdml xmlns:xsi="http://w3.org"
+      xsi:noNamespaceSchemaLocation="http://cern.ch">
+
+  <define>
+    <variable name="cont_length" value="605.8"/>
+    <variable name="cont_width"  value="243.8"/>
+    <variable name="cont_height" value="259.1"/>
+    <variable name="wall_thick"  value="5.0"/>
+
+    <variable name="air_length"  value="cont_length - 2*wall_thick"/>
+    <variable name="air_width"   value="cont_width - 2*wall_thick"/>
+    <variable name="air_height"  value="cont_height - 2*wall_thick"/>
+    <variable name="floor_z"     value="-air_height/2.0"/>
+
+    <variable name="table_length" value="120.0"/>
+    <variable name="table_width"  value="80.0"/>
+    <variable name="table_height" value="75.0"/>
+    <variable name="table_z"      value="floor_z + table_height/2.0"/>
+    <variable name="table_top_z"  value="floor_z + table_height"/>
+
+    <variable name="elec_length" value="40.0"/>
+    <variable name="elec_width"  value="30.0"/>
+    <variable name="elec_height" value="15.0"/>
+
+    <variable name="cage_length" value="60.0"/>
+    <variable name="cage_width"  value="50.0"/>
+    <variable name="cage_height" value="30.0"/>
+    <variable name="cage_wall"   value="0.5"/>
+    <variable name="cage_air_l"  value="cage_length - 2*cage_wall"/>
+    <variable name="cage_air_w"  value="cage_width - 2*cage_wall"/>
+    <variable name="cage_air_h"  value="cage_height - 2*cage_wall"/>
+
+    <variable name="table1_x" value="-140.0"/>
+    <variable name="table2_x" value="140.0"/>
+    <variable name="elec1_z"  value="table_top_z + elec_height/2.0"/>
+    <variable name="cage_z"   value="table_top_z + cage_height/2.0"/>
+    <variable name="elec2_z"  value="-cage_air_h/2.0 + elec_height/2.0"/>
+  </define>
+
+  <materials>
+    <element name="Iron"     formula="Fe" Z="26"><atom value="55.845"/></element>
+    <element name="Copper"   formula="Cu" Z="29"><atom value="63.546"/></element>
+    <element name="Silicon"  formula="Si" Z="14"><atom value="28.085"/></element>
+    <element name="Nitrogen" formula="N"  Z="7" ><atom value="14.007"/></element>
+    <element name="Oxygen"   formula="O"  Z="8" ><atom value="15.999"/></element>
+    <element name="Carbon"   formula="C"  Z="6" ><atom value="12.011"/></element>
+    <element name="Hydrogen" formula="H"  Z="1" ><atom value="1.008"/></element>
+
+    <material name="Steel" state="solid">
+      <D value="7.85" unit="g/cm3"/>
+      <fraction n="1.0" ref="Iron"/>
+    </material>
+
+    <material name="CopperMetal" state="solid">
+      <D value="8.96" unit="g/cm3"/>
+      <fraction n="1.0" ref="Copper"/>
+    </material>
+
+    <material name="Air" state="gas">
+      <D value="0.001225" unit="g/cm3"/>
+      <fraction n="0.78" ref="Nitrogen"/>
+      <fraction n="0.22" ref="Oxygen"/>
+    </material>
+
+    <material name="Wood" state="solid">
+      <D value="0.65" unit="g/cm3"/>
+      <fraction n="0.444" ref="Carbon"/>
+      <fraction n="0.062" ref="Hydrogen"/>
+      <fraction n="0.494" ref="Oxygen"/>
+    </material>
+
+    <material name="ElectronicsMix" state="solid">
+      <D value="2.20" unit="g/cm3"/>
+      <fraction n="0.45" ref="Silicon"/>
+      <fraction n="0.25" ref="Copper"/>
+      <fraction n="0.20" ref="Carbon"/>
+      <fraction n="0.10" ref="Oxygen"/>
+    </material>
+  </materials>
+
+  <solids>
+    <box name="WorldBox"          lunit="cm" x="2000.0"      y="2000.0"     z="2000.0"/>
+    <box name="ContainerOuterBox" lunit="cm" x="cont_length" y="cont_width" z="cont_height"/>
+    <box name="ContainerAirBox"   lunit="cm" x="air_length"  y="air_width"  z="air_height"/>
+    <box name="WoodTableBox"      lunit="cm" x="table_length" y="table_width" z="table_height"/>
+    <box name="ElectronicsBox"    lunit="cm" x="elec_length" y="elec_width" z="elec_height"/>
+    <box name="FaradayCageOuter"  lunit="cm" x="cage_length" y="cage_width" z="cage_height"/>
+    <box name="FaradayCageAir"    lunit="cm" x="cage_air_l"  y="cage_air_w" z="cage_air_h"/>
+  </solids>
+
+  <structure>
+    <volume name="WoodTableVol">
+      <materialref ref="Wood"/>
+      <solidref ref="WoodTableBox"/>
+    </volume>
+
+    <volume name="Electronics1Vol">
+      <materialref ref="ElectronicsMix"/>
+      <solidref ref="ElectronicsBox"/>
+      <auxiliary auxtype="OperatingState" auxvalue="ON"/>
+      <auxiliary auxtype="HeatPower_W"    auxvalue="150.0"/>
+    </volume>
+
+    <volume name="Electronics2Vol">
+      <materialref ref="ElectronicsMix"/>
+      <solidref ref="ElectronicsBox"/>
+      <auxiliary auxtype="OperatingState" auxvalue="ON"/>
+      <auxiliary auxtype="HeatPower_W"    auxvalue="150.0"/>
+    </volume>
+
+    <volume name="FaradayCageAirVol">
+      <materialref ref="Air"/>
+      <solidref ref="FaradayCageAir"/>
+      <physvol name="Electronics2Phys">
+        <volumeref ref="Electronics2Vol"/>
+        <position name="Elec2Pos" unit="cm" x="0.0" y="0.0" z="elec2_z"/>
+      </physvol>
+    </volume>
+
+    <volume name="FaradayCageOuterVol">
+      <materialref ref="CopperMetal"/>
+      <solidref ref="FaradayCageOuter"/>
+      <auxiliary auxtype="ShieldingType" auxvalue="FaradayCage"/>
+      <physvol name="FaradayCageAirPhys">
+        <volumeref ref="FaradayCageAirVol"/>
+        <position name="CageAirPos" unit="cm" x="0.0" y="0.0" z="0.0"/>
+      </physvol>
+    </volume>
+
+    <volume name="ContainerAirVol">
+      <materialref ref="Air"/>
+      <solidref ref="ContainerAirBox"/>
+
+      <physvol name="WoodTable1Phys">
+        <volumeref ref="WoodTableVol"/>
+        <position name="Table1Pos" unit="cm" x="table1_x" y="0.0" z="table_z"/>
+      </physvol>
+      <physvol name="Electronics1Phys">
+        <volumeref ref="Electronics1Vol"/>
+        <position name="Elec1Pos" unit="cm" x="table1_x" y="0.0" z="elec1_z"/>
+      </physvol>
+
+      <physvol name="WoodTable2Phys">
+        <volumeref ref="WoodTableVol"/>
+        <position name="Table2Pos" unit="cm" x="table2_x" y="0.0" z="table_z"/>
+      </physvol>
+      <physvol name="FaradayCagePhys">
+        <volumeref ref="FaradayCageOuterVol"/>
+        <position name="CagePos" unit="cm" x="table2_x" y="0.0" z="cage_z"/>
+      </physvol>
+    </volume>
+
+    <volume name="ContainerOuterVol">
+      <materialref ref="Steel"/>
+      <solidref ref="ContainerOuterBox"/>
+      <physvol name="ContainerAirPhys">
+        <volumeref ref="ContainerAirVol"/>
+        <position name="AirPos" unit="cm" x="0.0" y="0.0" z="0.0"/>
+      </physvol>
+    </volume>
+
+    <volume name="WorldVol">
+      <materialref ref="Air"/>
+      <solidref ref="WorldBox"/>
+      <physvol name="ShippingContainerPhys">
+        <volumeref ref="ContainerOuterVol"/>
+        <position name="ContainerPos" unit="cm" x="0.0" y="0.0" z="0.0"/>
+      </physvol>
+    </volume>
+  </structure>
+
+  <setup name="Default" version="1.0">
+    <world ref="WorldVol"/>
+  </setup>
+</gdml>

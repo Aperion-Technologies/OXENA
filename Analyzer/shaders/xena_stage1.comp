@@ -1,0 +1,41 @@
+#version 450
+layout(local_size_x = 256) in;
+
+layout(push_constant) uniform PC {
+    vec4 a;
+    vec4 b;
+    vec4 c;
+} pc;
+
+layout(std430, binding = 0) restrict readonly  buffer BufCounts { uint counts[]; };
+layout(std430, binding = 1) restrict readonly  buffer BufI0     { uint i0[]; };
+layout(std430, binding = 2) restrict readonly  buffer BufDark   { float dark[]; };
+layout(std430, binding = 3) restrict writeonly buffer BufP      { float p[]; };
+layout(std430, binding = 4) restrict writeonly buffer BufStarv  { uint starved[]; };
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(pc.a.w)) return;
+
+    const uint nu = uint(pc.a.x), nv = uint(pc.a.y), nb = uint(pc.a.z);
+    const uint npx = nu * nv;
+    const uint npv = npx * nb;
+
+    const uint view = i / npv;
+    const uint r    = i - view * npv;
+    const uint bin  = r / npx;
+    const uint pix  = r - bin * npx;
+
+    const float dk   = pc.b.w > 0.5 ? dark[pix] : 0.0;
+    const float num  = float(counts[i]) - dk + pc.b.x;
+    const float den  = float(i0[pix + npx * bin]) - pc.c.x - dk + pc.b.x;
+    const float val  = -log(max(num, pc.b.x) / max(den, pc.b.x));
+    p[i] = clamp(val, 0.0, pc.b.y);
+
+    if (bin == 0u) {
+        uint tot = 0u;
+        const uint base = pix + view * npv;
+        for (uint jb = 0u; jb < nb; ++jb) tot += counts[base + jb * npx];
+        starved[pix + view * npx] = tot < uint(pc.b.z) ? 1u : 0u;
+    }
+}

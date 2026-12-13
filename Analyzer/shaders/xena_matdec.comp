@@ -1,0 +1,73 @@
+#version 450
+layout(local_size_x = 128) in;
+
+layout(push_constant) uniform PC {
+    uvec4 a;
+} pc;
+
+layout(std430, binding = 0) restrict readonly  buffer BufB { float b12[]; };
+layout(std430, binding = 1) restrict readonly  buffer BufA { float Am[]; };
+layout(std430, binding = 2) restrict readonly  buffer BufZA { float ZA[]; };
+layout(std430, binding = 3) restrict writeonly buffer BufW { float w[]; };
+layout(std430, binding = 4) restrict writeonly buffer BufR { float rho[]; };
+layout(std430, binding = 5) restrict writeonly buffer BufZeff { float zeff[]; };
+
+const uint KMAX = 4;
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= pc.a.x) return;
+    const uint K = pc.a.y;
+    float b1 = b12[2 * i];
+    float b2 = b12[2 * i + 1];
+
+    float best[KMAX];
+    for (uint m = 0; m < KMAX; ++m) best[m] = 0.0;
+    float bestr = b1 * b1 + b2 * b2;
+
+    for (uint m = 0; m < K; ++m) {
+        float a1 = Am[2 * m], a2 = Am[2 * m + 1];
+        float nn = a1 * a1 + a2 * a2;
+        if (nn < 1e-30) continue;
+        float t = (b1 * a1 + b2 * a2) / nn;
+        if (t < 0.0) continue;
+        float r1 = b1 - t * a1, r2 = b2 - t * a2;
+        float r = r1 * r1 + r2 * r2;
+        if (r < bestr) {
+            bestr = r;
+            for (uint q = 0; q < KMAX; ++q) best[q] = 0.0;
+            best[m] = t;
+        }
+    }
+    for (uint m = 0; m < K; ++m) for (uint l = m + 1; l < K; ++l) {
+        float a1m = Am[2 * m], a2m = Am[2 * m + 1];
+        float a1l = Am[2 * l], a2l = Am[2 * l + 1];
+        float det = a1m * a2l - a1l * a2m;
+        if (abs(det) < 1e-30) continue;
+        float tm = (b1 * a2l - b2 * a1l) / det;
+        float tl = (b2 * a1m - b1 * a2m) / det;
+        if (tm < 0.0 || tl < 0.0) continue;
+        float r1 = b1 - tm * a1m - tl * a1l;
+        float r2 = b2 - tm * a2m - tl * a2l;
+        float r = r1 * r1 + r2 * r2;
+        if (r < bestr) {
+            bestr = r;
+            for (uint q = 0; q < KMAX; ++q) best[q] = 0.0;
+            best[m] = tm; best[l] = tl;
+        }
+    }
+
+    float rhot = 0.0;
+    for (uint m = 0; m < K; ++m) rhot += best[m];
+    float fe = 0.0, zsum = 0.0;
+    for (uint m = 0; m < K; ++m) {
+        float wm = rhot > 1e-12 ? best[m] / rhot : 0.0;
+        w[i * K + m] = wm;
+        float Z = ZA[2 * m], A = ZA[2 * m + 1];
+        float f = wm * Z / max(A, 1e-6);
+        fe += f;
+        zsum += f * pow(max(Z, 1.0), 2.94);
+    }
+    rho[i] = rhot;
+    zeff[i] = (fe > 1e-12 && zsum > 0.0) ? pow(zsum / fe, 1.0 / 2.94) : 0.0;
+}

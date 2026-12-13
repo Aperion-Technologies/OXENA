@@ -1,0 +1,46 @@
+#version 450
+layout(local_size_x = 128) in;
+
+layout(push_constant) uniform PC {
+    uvec4 a;
+    uvec4 b;
+    vec4  c;
+} pc;
+
+layout(std430, binding = 0) restrict readonly  buffer BufY { float y[]; };
+layout(std430, binding = 1) restrict readonly  buffer BufAng{ float angles[]; };
+layout(std430, binding = 2) restrict readonly  buffer BufVm { uint  vmask[]; };
+layout(std430, binding = 3) restrict writeonly buffer BufO { float o[]; };
+
+void main() {
+    uint id = gl_GlobalInvocationID.x;
+    if (id >= pc.b.x) return;
+    const uint N = pc.a.x, U = pc.a.y, V = pc.a.z, S = pc.a.w;
+    const float delta = pc.c.x, ds = pc.c.y;
+    uint is = id % S;
+    uint vox = id / S;
+    uint a = vox % N;
+    uint b2 = vox / N;
+    float halfN = 0.5 * float(N - 1);
+    float vx = (float(a) - halfN) * delta;
+    float vy = (float(b2) - halfN) * delta;
+
+    float acc = 0.0;
+    for (uint iv = 0; iv < V; ++iv) {
+        if (vmask[iv] == 0u) continue;
+        float phi = angles[iv];
+        float dx = cos(phi), dy = sin(phi);
+        float nx = -dy, ny = dx;
+        float sv = vx * nx + vy * ny;
+        float fu = sv / ds + 0.5 * float(U - 1);
+        int u0 = int(floor(fu));
+        float wu = fu - float(u0);
+        float g = 0.0;
+        if (u0 >= 0 && u0 < int(U))
+            g += (1.0 - wu) * y[is + S * (uint(u0) + U * iv)];
+        if (u0 + 1 >= 0 && u0 + 1 < int(U))
+            g += wu * y[is + S * (uint(u0 + 1) + U * iv)];
+        acc += delta * g;
+    }
+    o[id] = acc;
+}

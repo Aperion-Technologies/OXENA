@@ -1,0 +1,25 @@
+#version 450
+layout(local_size_x = 256) in;
+
+layout(push_constant) uniform PC {
+    vec4 a;
+} pc;
+
+layout(std430, binding = 0) restrict readonly  buffer BufCats { uint cats[]; };
+layout(std430, binding = 1) restrict writeonly buffer BufS   { float s[]; };
+
+void main() {
+    uint i = gl_GlobalInvocationID.x;
+    if (i >= uint(pc.a.x)) return;
+
+    const uint ncat = uint(pc.a.y);
+    const uint prim = uint(pc.a.z);
+    const uint percat = uint(pc.a.w);
+    const uint iview = i / percat;
+    const uint within = i - iview * percat;
+
+    uint tot = 0u;
+    for (uint c = 0u; c < ncat; ++c)
+        tot += cats[c * percat + within + iview * percat * ncat];
+    s[i] = float(tot - cats[prim * percat + within + iview * percat * ncat]);
+}

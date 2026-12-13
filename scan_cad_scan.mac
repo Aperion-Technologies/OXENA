@@ -1,0 +1,26 @@
+/control/verbose 1
+/run/verbose 1
+/run/numberOfThreads 4
+/xena/seed 42
+/xena/output/dir /route/to/the/xena/my_out_cad
+/xena/geometry/SDD 400 mm
+/xena/geometry/SOD 300 mm
+/xena/detector/pixels 96 96
+/xena/detector/pitch 0.5 mm
+/xena/detector/thickness 3 mm
+/xena/detector/material NaI
+/xena/detector/resolution 7
+/xena/detector/resolutionRef 662 keV
+/xena/detector/energyBlur true
+/xena/bins/edges 15,40,70,110,160
+/xena/spectrum/kVp 120 true 2.5
+/xena/source/spot 0.4 mm
+/xena/exposure 0.1 s
+/xena/nPrimaries 20000
+/xena/nPrimariesFlat 100000
+/xena/scan/photonCounting true
+/xena/scan/flatField true
+/xena/phantom/gdml cad/my_cad.gdml
+/xena/views/angles 0.0000,15.0000,30.0000,45.0000,60.0000,75.0000,90.0000,105.0000,120.0000,135.0000,150.0000,165.0000,180.0000,195.0000,210.0000,225.0000,240.0000,255.0000,270.0000,285.0000,300.0000,315.0000,330.0000,345.0000
+/xena/print
+/xena/scan/run
